@@ -7,18 +7,19 @@ module tb_ula;
     logic [WIDTH-1:0] a;
     logic [WIDTH-1:0] b;
 
-    logic [1:0] op;
+    logic [2:0] op;
 
     logic [WIDTH-1:0] result;
 
     // =========================
     // Opcodes locais do TB
     // =========================
-    typedef enum logic [1:0] {
-        NOP  = 2'b00,
-        ADD  = 2'b01,
-        SUB  = 2'b10,
-        MULT = 2'b11
+    typedef enum logic [2:0] {
+        NOP  = 3'b000,
+        ADD  = 3'b001,
+        SUB  = 3'b010,
+        MULT = 3'b011,
+        SHIFT= 3'b100
     } operation_t;
 
     // =========================
@@ -32,6 +33,11 @@ module tb_ula;
         .op(op),
         .result(result)
     );
+
+    initial begin
+        $fsdbDumpfile("waves.fsdb");
+        $fsdbDumpvars(0, tb_ula);
+    end
 
     initial begin
 
@@ -55,6 +61,10 @@ module tb_ula;
         op = MULT;
         #10
         $display("MULT -> result = %0d", result);
+
+        op = SHIFT;
+        #10
+        $display("SHIFT -> result = %0d", result);
 
         $finish;
 
